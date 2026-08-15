@@ -1,0 +1,62 @@
+
+.explore-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    background-color: #f9fafb;
+    color: #1f2937;
+
+    border: 2px solid #f9fafb;
+    border-radius: 50px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+    transition: color 0.5s ease;
+}
+
+/* The animated background */
+.explore-btn::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    background-color: #10b981;
+
+    border-radius: 50%;
+
+    left: -100%;
+
+    z-index: 0;
+
+    transition: all 0.7s ease;
+}
+
+
+.explore-btn:hover::before {
+    left: 0;
+    transform: scale(2);
+}
+
+/* Keep button content above the animation */
+.explore-btn {
+    isolation: isolate;
+}
+
+.explore-btn:hover {
+    color: white;
+}
+

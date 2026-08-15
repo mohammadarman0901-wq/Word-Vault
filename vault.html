@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Vault - My Vault</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vault.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <a href="index.html" class="nav-back-btn">
+                <span class="back-icon">←</span> Back to Home
+            </a>
+            <span class="brand-badge">Word Vault 📚</span>
+        </nav>
+
+        <!-- Main Header -->
+        <header class="vault-header">
+            <h1 class="main-title">Vocabulary Vault📚</h1>
+            <p class="subtitle">Search, learn, and curate your personal word collection.</p>
+        </header>
+
+        <!-- Word Input / Search Section -->
+        <section class="search-section">
+            <div class="input-card">
+                <div class="input-wrapper">
+                    <span class="input-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="wordInput" 
+                        class="word-input" 
+                        placeholder="Type a vocabulary word (e.g. Meticulous, Ephemeral)..." 
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="action-buttons">
+                    <button type="button" id="searchBtn" class="btn btn-search">
+                        <span class="btn-icon">🔍</span>
+                        <span>Search</span>
+                    </button>
+                    <button type="button" id="addToVaultBtn" class="btn btn-add">
+                        <span class="btn-icon">+</span>
+                        <span>Add to Vault</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Result / Feedback Section (Handled by JS) -->
+        <section class="search-result-section" id="searchResultSection" style="display: none;">
+            <!-- Dynamically populated with Loading indicator, Error message, or Result Card -->
+        </section>
+
+        <!-- My Vault Section -->
+        <section class="vault-section">
+            <div class="vault-section-header">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">My Vault</h2>
+                    <span class="vault-count-badge">4 Words Saved</span>
+                </div>
+                <span class="sort-info">Newest first</span>
+            </div>
+
+            <!-- Vocabulary Cards List (Newest at top to Oldest at bottom) -->
+            <div class="vault-list" id="vaultList">
+                
+                <!-- Sample Card 1 (Newest) -->
+                <article class="vocab-card">
+                    <div class="card-top-row">
+                        <div class="word-group">
+                            <h3 class="vocab-word">Meticulous</h3>
+                            <span class="pos-tag">adjective</span>
+                        </div>
+                        <span class="time-badge">New</span>
+                    </div>
+                    
+                    <div class="vocab-details">
+                        <div class="detail-row">
+                            <span class="detail-badge badge-english">English</span>
+                            <p class="detail-text english-meaning">Very careful and precise about details.</p>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-badge badge-hindi">Hindi</span>
+                            <p class="detail-text hindi-meaning">बहुत सावधानीपूर्वक और बारीकी से काम करने वाला।</p>
+                        </div>
+                        
+                        <div class="detail-row example-row">
+                            <span class="detail-badge badge-example">Example</span>
+                            <p class="detail-text example-sentence">"She was meticulous in her work, ensuring every detail was flawless."</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sample Card 2 -->
+                <article class="vocab-card">
+                    <div class="card-top-row">
+                        <div class="word-group">
+                            <h3 class="vocab-word">Ephemeral</h3>
+                            <span class="pos-tag">adjective</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-details">
+                        <div class="detail-row">
+                            <span class="detail-badge badge-english">English</span>
+                            <p class="detail-text english-meaning">Lasting for a very short time; fleeting or transitory.</p>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-badge badge-hindi">Hindi</span>
+                            <p class="detail-text hindi-meaning">अल्पकालिक, क्षणभंगुर या थोड़े समय के लिए रहने वाला।</p>
+                        </div>
+                        
+                        <div class="detail-row example-row">
+                            <span class="detail-badge badge-example">Example</span>
+                            <p class="detail-text example-sentence">"The morning mist was ephemeral, disappearing as soon as the sun rose."</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sample Card 3 -->
+                <article class="vocab-card">
+                    <div class="card-top-row">
+                        <div class="word-group">
+                            <h3 class="vocab-word">Resilient</h3>
+                            <span class="pos-tag">adjective</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-details">
+                        <div class="detail-row">
+                            <span class="detail-badge badge-english">English</span>
+                            <p class="detail-text english-meaning">Able to recover quickly from difficulties, change, or misfortune.</p>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-badge badge-hindi">Hindi</span>
+                            <p class="detail-text hindi-meaning">कठिनाइयों से जल्दी उबरने वाला; लचीला व दृढ़।</p>
+                        </div>
+                        
+                        <div class="detail-row example-row">
+                            <span class="detail-badge badge-example">Example</span>
+                            <p class="detail-text example-sentence">"Despite facing many setbacks, he remained resilient and achieved his goal."</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sample Card 4 (Oldest) -->
+                <article class="vocab-card">
+                    <div class="card-top-row">
+                        <div class="word-group">
+                            <h3 class="vocab-word">Eloquent</h3>
+                            <span class="pos-tag">adjective</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vocab-details">
+                        <div class="detail-row">
+                            <span class="detail-badge badge-english">English</span>
+                            <p class="detail-text english-meaning">Fluent or persuasive in speaking or writing.</p>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-badge badge-hindi">Hindi</span>
+                            <p class="detail-text hindi-meaning">सुवक्ता, प्रभावशाली और स्पष्ट बोलने वाला।</p>
+                        </div>
+                        
+                        <div class="detail-row example-row">
+                            <span class="detail-badge badge-example">Example</span>
+                            <p class="detail-text example-sentence">"She gave an eloquent speech that moved the entire audience."</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="vault.js"></script>
+</body>
+</html>
